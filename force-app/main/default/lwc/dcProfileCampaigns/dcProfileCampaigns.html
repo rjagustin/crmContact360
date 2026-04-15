@@ -1,0 +1,88 @@
+<template>
+    <div class="camp-root">
+
+        <!-- ══ Header ══ -->
+        <div class="camp-header">
+            <lightning-icon icon-name="standard:campaign_members" size="small" class="camp-header-icon"></lightning-icon>
+            <h2 class="camp-title">Campaigns <span class="camp-count">{campaignCount}</span></h2>
+        </div>
+
+        <!-- ══ Sin perfil ══ -->
+        <template lwc:if={hasId}>
+
+            <!-- Tabla de campañas -->
+            <div class="table-wrap">
+                <table class="camp-table">
+                    <thead>
+                        <tr>
+                            <th class="col-id">ID</th>
+                            <th class="col-name">Campaign</th>
+                            <th class="col-channel">Channel</th>
+                            <th class="col-dates">Dates</th>
+                            <th class="col-response">Response</th>
+                            <th class="col-status">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={campaigns} for:item="c">
+                            <tr key={c.id} class="camp-row">
+                                <!-- ID -->
+                                <td class="col-id">
+                                    <span class="id-badge">{c.id}</span>
+                                </td>
+                                <!-- Name -->
+                                <td class="col-name">
+                                    <span class="camp-name">{c.name}</span>
+                                </td>
+                                <!-- Channel -->
+                                <td class="col-channel">
+                                    <div class="channel-cell">
+                                        <lightning-icon icon-name={c.channelIcon} size="xx-small" class="channel-icon"></lightning-icon>
+                                        <span>{c.channel}</span>
+                                    </div>
+                                </td>
+                                <!-- Dates -->
+                                <td class="col-dates">
+                                    <div class="dates-cell">
+                                        <lightning-icon icon-name="utility:event" size="xx-small" class="date-icon"></lightning-icon>
+                                        <span class="date-range">{c.startDate} → {c.endDate}</span>
+                                    </div>
+                                </td>
+                                <!-- Response -->
+                                <td class="col-response">
+                                    <span class={c.responseClass}>{c.response}</span>
+                                    <span class="resp-date">{c.responseDate}</span>
+                                </td>
+                                <!-- Status -->
+                                <td class="col-status">
+                                    <div class="status-cell">
+                                        <span class={c.statusClass}></span>
+                                        <span class="status-label">{c.status}</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+
+                <!-- ── View more / Show less ── -->
+                <template lwc:if={hasMore}>
+                    <button class="btn-view-more" onclick={handleToggleAll}>
+                        <span>{showMoreLabel}</span>
+                        <lightning-icon icon-name={showMoreIcon} size="xx-small" class="btn-view-more-icon"></lightning-icon>
+                    </button>
+                </template>
+            </div>
+
+        </template>
+
+        <!-- Sin perfil seleccionado -->
+        <template lwc:else>
+            <div class="camp-empty">
+                <lightning-icon icon-name="utility:info" size="small" class="empty-icon"></lightning-icon>
+                <p>Select a profile to see campaign participation.</p>
+            </div>
+        </template>
+
+    </div>
+</template>

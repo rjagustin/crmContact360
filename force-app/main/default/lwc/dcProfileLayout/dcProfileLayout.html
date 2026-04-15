@@ -1,0 +1,21 @@
+<template>
+    <div class="layout-root">
+
+        <!-- Columna izquierda — mediana (~28%) -->
+        <div class="col col-left">
+            <c-dc-profile-sidebar profile-id={resolvedProfileId}></c-dc-profile-sidebar>
+        </div>
+
+        <!-- Columna central — la más grande (~49%) -->
+        <div class="col col-center">
+            <c-dc-profile-tabs profile-id={resolvedProfileId}></c-dc-profile-tabs>
+            <c-dc-profile-campaigns profile-id={resolvedProfileId}></c-dc-profile-campaigns>
+        </div>
+
+        <!-- Columna derecha — la más chica (~23%) -->
+        <div class="col col-right">
+            <c-dc-profile-activity-feed profile-id={resolvedProfileId}></c-dc-profile-activity-feed>
+        </div>
+
+    </div>
+</template>

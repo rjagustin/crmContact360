@@ -1,0 +1,221 @@
+:host {
+    display: block;
+}
+
+.cp-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+}
+
+/* ── Header ────────────────────────────────────── */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1.1rem 1.5rem;
+    background: #f8f9fb;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header-icon {
+    color: #0176d3;
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #032d60;
+    margin: 0;
+}
+
+.header-stats {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.stat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: #e8edf5;
+    color: #032d60;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
+.stat-chip-green {
+    background: #c9f5d6;
+    color: #1a4f2b;
+}
+
+/* ── Table ─────────────────────────────────────── */
+.cp-table-wrapper {
+    overflow-x: auto;
+    padding: 0.75rem 0.25rem 0.5rem;
+}
+
+.cp-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.85rem;
+}
+
+.cp-table thead tr th {
+    text-align: left;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #706e6b;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.cp-row {
+    transition: background 0.12s;
+}
+
+.cp-row:hover {
+    background: #f5f9ff;
+}
+
+.cp-row td {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid #f5f5f5;
+    vertical-align: middle;
+}
+
+.cp-row:last-child td {
+    border-bottom: none;
+}
+
+/* Type Cell */
+.cp-type-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.cp-icon-bg {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bg-blue   { background: linear-gradient(135deg, #d0e9ff, #0176d3); }
+.bg-green  { background: linear-gradient(135deg, #c9f5d6, #2e844a); }
+.bg-teal   { background: linear-gradient(135deg, #b2f2e8, #1a7f6e); }
+.bg-orange { background: linear-gradient(135deg, #fde0c1, #e97d22); }
+
+.cp-cell-icon {
+    color: #ffffff;
+}
+
+.cp-type-label {
+    font-weight: 600;
+    color: #032d60;
+    font-size: 0.85rem;
+}
+
+/* Value */
+.cp-value {
+    color: #3e3e3c;
+    font-size: 0.85rem;
+}
+
+/* Source Pill */
+.source-pill {
+    display: inline-block;
+    background: #f0f0f0;
+    color: #3e3e3c;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+}
+
+/* Status */
+.cp-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.status-verified {
+    background: #c9f5d6;
+    color: #1a4f2b;
+}
+
+.status-unverified {
+    background: #fde0e0;
+    color: #6b0000;
+}
+
+/* Primary badge */
+.primary-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: linear-gradient(135deg, #0176d3, #032d60);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+}
+
+.secondary-label {
+    color: #c0c0c0;
+    font-size: 1rem;
+}
+
+/* Data Source pills */
+.ds-pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: default;
+    vertical-align: middle;
+}
+
+.ds-pill-blue {
+    background: #d0e9ff;
+    color: #032d60;
+}
+
+.ds-pill-purple {
+    background: #e8d9f9;
+    color: #3a0f6e;
+}
+
+.ds-empty {
+    color: #c0c0c0;
+    font-size: 1rem;
+}

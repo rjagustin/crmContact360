@@ -1,0 +1,108 @@
+<template>
+    <div class="page-root">
+
+        <!-- ── Page Header Banner ── -->
+        <div class="page-banner">
+            <div class="banner-content">
+                <div class="banner-left">
+                    <div class="banner-logo">
+                        <lightning-icon icon-name="standard:data_streams" size="medium" class="banner-logo-icon"></lightning-icon>
+                    </div>
+                    <div class="banner-text">
+                        <h1 class="banner-title">{pageTitle}</h1>
+                        <p class="banner-subtitle">{pageSubtitle}</p>
+                    </div>
+                </div>
+                <div class="banner-right">
+                    <span class="dc-chip">
+                        <lightning-icon icon-name="utility:database" size="xx-small"></lightning-icon>
+                        Data Cloud
+                    </span>
+                    <span class="dc-chip dc-chip-purple">
+                        <lightning-icon icon-name="utility:einstein" size="xx-small"></lightning-icon>
+                        Einstein AI
+                    </span>
+                    <span class="dc-chip dc-chip-green">
+                        <lightning-icon icon-name="utility:connected_apps" size="xx-small"></lightning-icon>
+                        Fuentes Unificadas
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Page Body ── -->
+        <div class="page-body">
+
+            <!-- Row 1: Hero — solo para IDs de CRM (Individual de Salesforce) -->
+            <template lwc:if={showHero}>
+                <section class="page-row">
+                    <c-unified-profile-hero
+                        record-id={effectiveRecordId}
+                    ></c-unified-profile-hero>
+                </section>
+            </template>
+
+            <!-- ─────────────────────────────────────────────────────────
+                 Unified Object Data (Data Cloud)
+                 Visible siempre que haya un profileId — muestra los datos
+                 del Unified Individual directamente desde Data Cloud DMOs.
+                 ───────────────────────────────────────────────────────── -->
+            <template lwc:if={showDCComponent}>
+                <section class="page-row">
+                    <c-unified-profile-d-c-data
+                        profile-id={effectiveRecordId}
+                        object-name={effectiveObjectName}
+                    ></c-unified-profile-d-c-data>
+                </section>
+            </template>
+
+            <!-- Row: Insights (full width) -->
+            <section class="page-row">
+                <c-unified-profile-insights
+                    record-id={effectiveRecordId}
+                ></c-unified-profile-insights>
+            </section>
+
+            <!-- Contact Points — visible para DC y CRM -->
+            <template lwc:if={showDCComponent}>
+                <section class="page-row">
+                    <c-unified-profile-contact-points
+                        record-id={effectiveRecordId}
+                    ></c-unified-profile-contact-points>
+                </section>
+            </template>
+
+            <!-- ─────────────────────────────────────────────────────────
+                 Componentes CRM — solo se muestran cuando el ID es un
+                 Salesforce Individual ID (no un DC hash).
+                 ───────────────────────────────────────────────────────── -->
+            <template lwc:if={showCRMComponents}>
+
+                <!-- Timeline + Segments -->
+                <section class="page-row page-row-2col">
+                    <div class="col-wide">
+                        <c-unified-profile-timeline
+                            record-id={effectiveRecordId}
+                            max-items="5"
+                        ></c-unified-profile-timeline>
+                    </div>
+                    <div class="col-narrow">
+                        <c-unified-profile-segments
+                            record-id={effectiveRecordId}
+                        ></c-unified-profile-segments>
+                    </div>
+                </section>
+
+            </template>
+
+        </div>
+
+        <!-- ── Footer ── -->
+        <div class="page-footer">
+            <span>Datos actualizados en tiempo real · Salesforce Data Cloud</span>
+            <span class="footer-dot">·</span>
+            <span>Última sincronización: hace 2 minutos</span>
+        </div>
+
+    </div>
+</template>

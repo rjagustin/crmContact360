@@ -1,0 +1,229 @@
+:host {
+    display: block;
+}
+
+/* ══ Root ══ */
+.camp-root {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e4e9f0;
+    overflow: hidden;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+}
+
+/* ══ Header ══ */
+.camp-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.25rem;
+    background: #fafbfc;
+    border-bottom: 1px solid #e4e9f0;
+}
+
+.camp-header-icon {
+    --lwc-colorTextIconDefault: #0176d3;
+    flex-shrink: 0;
+}
+
+.camp-title {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #181818;
+    flex: 1;
+}
+
+.camp-count {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #5a6a7a;
+    background: #f0f4f9;
+    border-radius: 20px;
+    padding: 0.15rem 0.55rem;
+}
+
+/* ══ Table ══ */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.camp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+}
+
+.camp-table thead tr {
+    background: #f4f6f9;
+    border-bottom: 2px solid #e4e9f0;
+}
+
+.camp-table th {
+    padding: 0.6rem 1rem;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #5a6a7a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.camp-row {
+    border-bottom: 1px solid #f0f4f9;
+    transition: background 0.1s;
+}
+
+.camp-row:last-child { border-bottom: none; }
+.camp-row:hover      { background: #f7f9fc; }
+
+.camp-table td {
+    padding: 0.7rem 1rem;
+    vertical-align: middle;
+    color: #181818;
+}
+
+/* ── Columnas ── */
+.col-id       { width: 90px; }
+.col-name     { min-width: 200px; }
+.col-channel  { width: 110px; }
+.col-dates    { width: 200px; }
+.col-response { width: 130px; }
+.col-status   { width: 100px; }
+
+/* ID badge */
+.id-badge {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #032d60;
+    background: #e8f0fe;
+    border-radius: 4px;
+    padding: 0.15rem 0.45rem;
+    white-space: nowrap;
+}
+
+/* Campaign name */
+.camp-name {
+    font-weight: 600;
+    color: #032d60;
+    line-height: 1.4;
+}
+
+/* Channel */
+.channel-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #3e4d5c;
+    --lwc-colorTextIconDefault: #0176d3;
+}
+
+.channel-icon {
+    flex-shrink: 0;
+    --lwc-colorTextIconDefault: #0176d3;
+}
+
+/* Dates */
+.dates-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    --lwc-colorTextIconDefault: #0176d3;
+}
+
+.date-icon {
+    flex-shrink: 0;
+}
+
+.date-range {
+    font-size: 0.78rem;
+    color: #5a6a7a;
+    white-space: nowrap;
+}
+
+/* Response badges */
+.badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 0.18rem 0.6rem;
+    white-space: nowrap;
+}
+
+.badge--green { background: #e6f6f0; color: #2e844a; }
+.badge--blue  { background: #e3f0fd; color: #0176d3; }
+.badge--teal  { background: #e0f5f5; color: #0d9b8a; }
+.badge--red   { background: #fef1f1; color: #c23934; }
+.badge--grey  { background: #f0f4f9; color: #5a6a7a; }
+
+.resp-date {
+    display: block;
+    font-size: 0.7rem;
+    color: #8a9baf;
+    margin-top: 0.15rem;
+}
+
+/* Status */
+.status-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.status-dot--active { background: #2e844a; box-shadow: 0 0 0 3px rgba(46,132,74,0.18); }
+.status-dot--done   { background: #8a9baf; }
+
+.status-label {
+    font-size: 0.8rem;
+    color: #3e4d5c;
+}
+
+/* ══ Empty ══ */
+.camp-empty {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.5rem 1.25rem;
+    color: #8a9baf;
+    font-size: 0.85rem;
+    --lwc-colorTextIconDefault: #8a9baf;
+}
+
+.camp-empty p { margin: 0; }
+
+/* ══ View more button ══ */
+.btn-view-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    padding: 0.65rem 1.25rem;
+    background: #f4f6f9;
+    border: none;
+    border-top: 1px solid #e4e9f0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #0176d3;
+    cursor: pointer;
+    transition: background 0.15s;
+    --lwc-colorTextIconDefault: #0176d3;
+}
+
+.btn-view-more:hover {
+    background: #e8f0fe;
+}
+
+.btn-view-more-icon {
+    --lwc-colorTextIconDefault: #0176d3;
+}

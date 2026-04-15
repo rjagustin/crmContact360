@@ -1,0 +1,143 @@
+<template>
+    <div class="list-root">
+
+        <!-- ── Banner ── -->
+        <div class="page-banner">
+            <div class="banner-content">
+                <div class="banner-left">
+                    <div class="banner-logo">
+                        <lightning-icon icon-name="standard:people" size="medium" class="banner-logo-icon"></lightning-icon>
+                    </div>
+                    <div class="banner-text">
+                        <h1 class="banner-title">Perfiles Unificados</h1>
+                        <p class="banner-subtitle">Data Cloud · Unified Individual Directory</p>
+                    </div>
+                </div>
+                <div class="banner-right">
+                    <span class="dc-chip">
+                        <lightning-icon icon-name="utility:database" size="xx-small"></lightning-icon>
+                        Data Cloud
+                    </span>
+                    <span class="dc-chip dc-chip-purple">
+                        <lightning-icon icon-name="utility:people" size="xx-small"></lightning-icon>
+                        Unified Individuals
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Toolbar ── -->
+        <div class="toolbar">
+            <div class="search-box">
+                <lightning-icon icon-name="utility:search" size="x-small" class="search-icon"></lightning-icon>
+                <input
+                    type="text"
+                    class="search-input"
+                    placeholder="Buscar por nombre o apellido…"
+                    value={inputValue}
+                    oninput={handleSearch}
+                />
+                <template lwc:if={inputValue}>
+                    <button class="clear-btn" onclick={clearSearch} title="Limpiar búsqueda">
+                        <lightning-icon icon-name="utility:clear" size="xx-small"></lightning-icon>
+                    </button>
+                </template>
+            </div>
+            <div class="toolbar-right">
+                <span class="record-count">
+                    <template lwc:if={hasRecords}>
+                        {records.length} registros{inputValue ? ' encontrados' : ' cargados'}
+                    </template>
+                </span>
+                <button class="refresh-btn" onclick={loadProfiles} title="Recargar">
+                    <lightning-icon icon-name="utility:refresh" size="x-small"></lightning-icon>
+                    Recargar
+                </button>
+            </div>
+        </div>
+
+        <!-- ── Loading ── -->
+        <template lwc:if={isLoading}>
+            <div class="loading-wrap">
+                <lightning-spinner alternative-text="Cargando perfiles…" size="medium" variant="brand"></lightning-spinner>
+                <p class="loading-text">Consultando Data Cloud…</p>
+            </div>
+        </template>
+
+        <!-- ── Error ── -->
+        <template lwc:if={errorMessage}>
+            <div class="error-card">
+                <lightning-icon icon-name="utility:error" size="small" variant="error"></lightning-icon>
+                <span>{errorMessage}</span>
+            </div>
+        </template>
+
+        <!-- ── Empty state ── -->
+        <template lwc:if={isEmpty}>
+            <div class="empty-state">
+                <lightning-icon icon-name="standard:people" size="large" class="empty-icon"></lightning-icon>
+                <p class="empty-title">No se encontraron perfiles</p>
+                <p class="empty-sub">
+                    <template lwc:if={inputValue}>
+                        Ningún resultado para "<strong>{inputValue}</strong>"
+                    </template>
+                    <template lwc:else>
+                        No hay Unified Individuals en Data Cloud.
+                    </template>
+                </p>
+            </div>
+        </template>
+
+        <!-- ── Table ── -->
+        <template lwc:if={hasRecords}>
+            <div class="table-wrap">
+                <table class="profiles-table">
+                    <thead>
+                        <tr>
+                            <th class="col-id">ID Unificado</th>
+                            <th class="col-name">Nombre</th>
+                            <th class="col-lastname">Apellido</th>
+                            <th class="col-action"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={records} for:item="rec">
+                            <tr key={rec.id} class="profile-row">
+                                <td class="col-id">
+                                    <span class="id-badge">{rec.id}</span>
+                                </td>
+                                <td class="col-name">{rec.firstName}</td>
+                                <td class="col-lastname">{rec.lastName}</td>
+                                <td class="col-action">
+                                    <button
+                                        class="detail-btn"
+                                        data-id={rec.id}
+                                        onclick={handleViewDetail}
+                                        title="Ver perfil completo"
+                                    >
+                                        <lightning-icon icon-name="utility:preview" size="xx-small"></lightning-icon>
+                                        Ver Perfil
+                                    </button>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ── Pagination ── -->
+            <div class="pagination">
+                <button class="page-btn" onclick={prevPage} disabled={isFirstPage}>
+                    <lightning-icon icon-name="utility:chevronleft" size="xx-small"></lightning-icon>
+                    Anterior
+                </button>
+                <span class="page-info">Página {pageNumber}</span>
+                <button class="page-btn" onclick={nextPage} disabled={isLastPage}>
+                    Siguiente
+                    <lightning-icon icon-name="utility:chevronright" size="xx-small"></lightning-icon>
+                </button>
+            </div>
+        </template>
+
+    </div>
+</template>

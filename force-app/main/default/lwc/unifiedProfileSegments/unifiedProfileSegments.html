@@ -1,0 +1,50 @@
+<template>
+    <div class="segments-card">
+        <div class="card-header">
+            <div class="header-left">
+                <lightning-icon icon-name="utility:groups" size="small" class="header-icon"></lightning-icon>
+                <h2 class="card-title">Segmentos de Audiencia</h2>
+            </div>
+            <span class="count-badge">{segmentCount} segmentos activos</span>
+        </div>
+
+        <!-- Error -->
+        <template if:true={hasError}>
+            <div class="segments-error">
+                <lightning-icon icon-name="utility:error" size="small" variant="error"></lightning-icon>
+                <p>{errorMessage}</p>
+                <button class="retry-btn" onclick={handleRefresh}>Reintentar</button>
+            </div>
+        </template>
+
+        <!-- Empty -->
+        <template if:true={isEmpty}>
+            <div class="segments-empty">
+                <lightning-icon icon-name="utility:groups" size="medium"></lightning-icon>
+                <p>Este perfil no pertenece a ningún segmento activo.</p>
+            </div>
+        </template>
+
+        <!-- Grid -->
+        <template if:false={hasError}>
+        <div class="segments-grid">
+            <template for:each={segments} for:item="seg">
+                <div key={seg.id} class={seg.cardClass}>
+                    <div class="seg-top">
+                        <div class={seg.badgeClass}>
+                            <lightning-icon icon-name={seg.icon} size="x-small" class="seg-icon"></lightning-icon>
+                        </div>
+                        <div class={seg.dotClass}></div>
+                    </div>
+                    <p class="seg-name">{seg.name}</p>
+                    <p class="seg-description">{seg.description}</p>
+                    <div class="seg-footer">
+                        <lightning-icon icon-name="utility:check" size="xx-small" class="check-icon"></lightning-icon>
+                        <span class="seg-since">Desde {seg.memberSince}</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+        </template>
+    </div>
+</template>

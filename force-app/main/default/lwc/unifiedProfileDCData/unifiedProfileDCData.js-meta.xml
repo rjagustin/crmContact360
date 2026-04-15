@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage,lightning__RecordPage">
+            <property name="profileId"  type="String" label="Profile ID (Data Cloud)" description="ID del perfil unificado de Data Cloud (c__id del Profile Explorer)"/>
+            <property name="objectName" type="String" label="Nombre del Objeto Unificado" default="UnifiedssotIndividualCid__dlm" description="API Name del objeto unificado en Data Cloud"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

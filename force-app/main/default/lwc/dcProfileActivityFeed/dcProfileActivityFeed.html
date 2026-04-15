@@ -1,0 +1,54 @@
+<template>
+    <div class="feed-root">
+
+        <!-- ══ Header ══ -->
+        <div class="feed-header">
+            <lightning-icon icon-name="utility:activity" size="x-small" class="feed-header-icon"></lightning-icon>
+            <h2 class="feed-title">Activity Feed</h2>
+            <span class="feed-count">{feedCount}</span>
+        </div>
+
+        <!-- ══ Con perfil ══ -->
+        <template lwc:if={hasId}>
+            <ul class="feed-list">
+                <template for:each={feedItems} for:item="item">
+                    <li key={item.id} class="feed-item">
+
+                        <!-- Timeline line + icon -->
+                        <div class="feed-left">
+                            <div class={item.iconClass}>
+                                <lightning-icon icon-name={item.icon} size="xx-small" class="feed-icon"></lightning-icon>
+                            </div>
+                            <div class="feed-line"></div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="feed-body">
+                            <p class="feed-item-title">{item.title}</p>
+                            <p class="feed-item-detail">{item.detail}</p>
+                            <span class="feed-timestamp">{item.timestamp}</span>
+                        </div>
+
+                    </li>
+                </template>
+            </ul>
+
+            <!-- Show more / less -->
+            <template lwc:if={hasMore}>
+                <button class="btn-show-more" onclick={handleToggleAll}>
+                    <lightning-icon icon-name="utility:chevrondown" size="xx-small" class="btn-show-more-icon"></lightning-icon>
+                    {showMoreLabel}
+                </button>
+            </template>
+        </template>
+
+        <!-- ══ Sin perfil ══ -->
+        <template lwc:else>
+            <div class="feed-empty">
+                <lightning-icon icon-name="utility:info" size="small" class="empty-icon"></lightning-icon>
+                <p>Select a profile to see activity.</p>
+            </div>
+        </template>
+
+    </div>
+</template>

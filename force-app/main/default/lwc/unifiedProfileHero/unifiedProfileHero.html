@@ -1,0 +1,93 @@
+<template>
+    <div class="hero-card">
+        <!-- Gradient Header Strip -->
+        <div class="hero-header-strip"></div>
+
+        <!-- Loading Skeleton -->
+        <template if:true={isLoading}>
+            <div class="hero-body hero-skeleton">
+                <div class="skeleton-avatar"></div>
+                <div class="skeleton-lines">
+                    <div class="skeleton-line skeleton-line-lg"></div>
+                    <div class="skeleton-line skeleton-line-md"></div>
+                    <div class="skeleton-line skeleton-line-sm"></div>
+                </div>
+                <div class="skeleton-lines">
+                    <div class="skeleton-line skeleton-line-md"></div>
+                    <div class="skeleton-line skeleton-line-md"></div>
+                    <div class="skeleton-line skeleton-line-sm"></div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={hasError}>
+            <div class="hero-error">
+                <lightning-icon icon-name="utility:error" size="medium" variant="error"></lightning-icon>
+                <p class="error-msg">{errorMessage}</p>
+                <button class="retry-btn" onclick={handleRefresh}>Reintentar</button>
+            </div>
+        </template>
+
+        <!-- Main Content -->
+        <template if:false={isLoading}>
+            <template if:false={hasError}>
+        <div class="hero-body">
+            <!-- Avatar & Identity -->
+            <div class="hero-identity">
+                <div class="avatar-wrapper">
+                    <div class="avatar-circle">
+                        <span class="avatar-initials">{avatarInitials}</span>
+                    </div>
+                    <div class="avatar-status-dot"></div>
+                </div>
+                <div class="identity-info">
+                    <h1 class="profile-name">{fullName}</h1>
+                    <span class={loyaltyBadgeClass}>
+                        <lightning-icon icon-name="standard:loyalty_program_member" size="xx-small" class="badge-icon"></lightning-icon>
+                        {loyaltyTier}
+                    </span>
+                    <p class="profile-source">
+                        <lightning-icon icon-name="utility:connected_apps" size="xx-small"></lightning-icon>
+                        {profileSource}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="hero-details">
+                <div class="detail-item">
+                    <lightning-icon icon-name="utility:email" size="x-small" class="detail-icon"></lightning-icon>
+                    <span class="detail-text">{email}</span>
+                </div>
+                <div class="detail-item">
+                    <lightning-icon icon-name="utility:call" size="x-small" class="detail-icon"></lightning-icon>
+                    <span class="detail-text">{phone}</span>
+                </div>
+                <div class="detail-item">
+                    <lightning-icon icon-name="utility:location" size="x-small" class="detail-icon"></lightning-icon>
+                    <span class="detail-text">{locationLabel}</span>
+                </div>
+                <div class="detail-item">
+                    <lightning-icon icon-name="utility:clock" size="x-small" class="detail-icon"></lightning-icon>
+                    <span class="detail-label">Última interacción: </span>
+                    <span class="detail-text">{formattedLastInteraction}</span>
+                </div>
+            </div>
+
+            <!-- Engagement Score -->
+            <div class="hero-score">
+                <div class="score-header">
+                    <span class="score-label">Engagement Score</span>
+                    <span class={scoreColorClass}>{engagementScore}<span class="score-max">/100</span></span>
+                </div>
+                <div class="score-bar-track">
+                    <div class="score-bar-fill" style={scoreBarStyle}></div>
+                </div>
+                <p class="score-description">Basado en interacciones, compras y aperturas de email</p>
+            </div>
+        </div>
+            </template>
+        </template>
+    </div>
+</template>

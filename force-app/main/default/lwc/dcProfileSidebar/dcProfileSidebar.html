@@ -1,0 +1,192 @@
+<template>
+    <div class="sidebar">
+
+        <!-- ══ SIN PERFIL ══ -->
+        <template lwc:if={isEmpty}>
+            <div class="sidebar-empty">
+                <div class="empty-avatar">?</div>
+                <p class="empty-title">Ningún perfil seleccionado</p>
+                <p class="empty-sub">Seleccioná un perfil de la lista para verlo aquí.</p>
+            </div>
+        </template>
+
+        <!-- ══ SKELETON ══ -->
+        <template lwc:if={isLoading}>
+            <div class="sidebar-loading">
+                <div class="sk-avatar"></div>
+                <div class="sk-name"></div>
+                <div class="sk-sub"></div>
+                <div class="sk-divider"></div>
+                <template for:each={_skeletonRows} for:item="s">
+                    <div key={s} class="sk-row">
+                        <div class="sk-icon"></div>
+                        <div class="sk-line"></div>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- ══ ERROR ══ -->
+        <template lwc:if={hasError}>
+            <div class="sidebar-error">
+                <lightning-icon icon-name="utility:error" size="small"></lightning-icon>
+                <p class="error-msg">{error}</p>
+                <button class="btn-retry" onclick={handleRefresh}>Reintentar</button>
+            </div>
+        </template>
+
+        <!-- ══ PERFIL ══ -->
+        <template lwc:if={hasProfile}>
+
+            <!-- ── Foto + nombre + título ── -->
+            <div class="profile-hero">
+                <div class="avatar-wrap">
+                    <div class="avatar">{profile.initials}</div>
+                    <div class="profile-info">
+                        <h2 class="profile-name">{profile.fullName}</h2>
+                        <p class="profile-title">{profile.title}</p>
+                    </div>
+                </div>
+               
+                <button class="btn-refresh" onclick={handleRefresh} title="Actualizar">
+                    <lightning-icon icon-name="utility:refresh" size="xx-small"></lightning-icon>
+                </button>
+            </div>
+
+            <!-- ── Datos de contacto ── -->
+            <ul class="info-list">
+                <li class="info-row">
+                    <lightning-icon icon-name="utility:key" size="xx-small" class="info-icon"></lightning-icon>
+                    <div class="info-body">
+                        <span class="info-label">Customer ID</span>
+                        <span class="info-value info-mono" title={profile.customerId}>{shortId}</span>
+                    </div>
+                </li>
+                <li class="info-row">
+                    <lightning-icon icon-name="utility:company" size="xx-small" class="info-icon"></lightning-icon>
+                    <div class="info-body">
+                        <span class="info-label">Company</span>
+                        <span class="info-value">{profile.company}</span>
+                    </div>
+                </li>
+                <li class="info-row">
+                    <lightning-icon icon-name="utility:call" size="xx-small" class="info-icon"></lightning-icon>
+                    <div class="info-body">
+                        <span class="info-label">Phone</span>
+                        <span class="info-value">{profile.phone}</span>
+                    </div>
+                </li>
+                <li class="info-row">
+                    <lightning-icon icon-name="utility:email" size="xx-small" class="info-icon"></lightning-icon>
+                    <div class="info-body">
+                        <span class="info-label">Email</span>
+                        <span class="info-value info-truncate">{profile.email}</span>
+                    </div>
+                </li>
+                <li class="info-row">
+                    <lightning-icon icon-name="utility:location" size="xx-small" class="info-icon"></lightning-icon>
+                    <div class="info-body">
+                        <span class="info-label">Location</span>
+                        <span class="info-value">{profile.location}</span>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <!-- ── Campaign + Segment ── -->
+            <ul class="info-list">
+                <li class="info-row">
+                    <lightning-icon icon-name="utility:campaign" size="xx-small" class="info-icon"></lightning-icon>
+                    <div class="info-body">
+                        <span class="info-label">Last Campaign</span>
+                        <span class="info-value">{profile.campaign}</span>
+                    </div>
+                </li>
+                <li class="info-row">
+                    <lightning-icon icon-name="utility:groups" size="xx-small" class="info-icon"></lightning-icon>
+                    <div class="info-body">
+                        <span class="info-label">Last Segment</span>
+                        <span class="info-value">{profile.segment}</span>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <!-- ── LTV + Propensity ── -->
+            <ul class="info-list">
+                <li class="info-row">
+                    <lightning-icon icon-name="utility:money" size="xx-small" class="info-icon"></lightning-icon>
+                    <div class="info-body">
+                        <span class="info-label">Lifetime Value</span>
+                        <span class="info-value">{profile.ltv}</span>
+                    </div>
+                </li>
+                <li class="info-row info-row--top">
+                    <lightning-icon icon-name="utility:chart" size="xx-small" class="info-icon"></lightning-icon>
+                    <div class="info-body info-body--col">
+                        <div class="prop-header">
+                            <span class="info-label">Propensity to Purchase</span>
+                            <span class="info-value">{profile.propensity}</span>
+                        </div>
+                        <div class="eng-bar-track">
+                            <div class={profile.propensityClass} style={profile.propensityStyle}></div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <!-- ── Engagement Score ── -->
+            <div class="eng-section">
+                <div class="eng-header">
+                    <lightning-icon icon-name="utility:activity" size="xx-small" class="info-icon"></lightning-icon>
+                    <span class="eng-label">Engagement Score</span>
+                    <span class="eng-score">{profile.engScore}<span class="eng-score-max">%</span></span>
+                </div>
+            </div>
+
+
+            <!-- ── Gauge ── -->
+            <div class="gauge-section">
+                <!-- Media dona SVG -->
+                <div class="gauge-chart">
+                    <svg viewBox="0 0 120 68" class="gauge-svg">
+                        <!-- Track (arco gris) -->
+                        <path
+                            d="M10,60 A50,50 0 0,1 110,60"
+                            fill="none"
+                            stroke="rgba(255,255,255,0.2)"
+                            stroke-width="12"
+                            stroke-linecap="round"
+                        />
+                        <!-- Fill (arco de color, ~80% del track) -->
+                        <path
+                            d="M10,60 A50,50 0 0,1 110,60"
+                            fill="none"
+                            stroke="#ffffff"
+                            stroke-width="12"
+                            stroke-linecap="round"
+                            stroke-dasharray="157"
+                            stroke-dashoffset="32"
+                            class="gauge-fill"
+                        />
+                        <!-- Valor central -->
+                        <text x="60" y="58" text-anchor="middle" class="gauge-value-text">{profile.engScore}</text>
+                    </svg>
+                    <span class="gauge-max">/100</span>
+                </div>
+
+                <!-- Texto derecho -->
+                <div class="gauge-body">
+                    <p class="gauge-title">Highly engaged</p>
+                    <p class="gauge-sub">compared to 12k similar audience</p>
+                </div>
+            </div>
+
+        </template>
+
+    </div>
+</template>

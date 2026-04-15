@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customObject>false</customObject>
+    <description>Perfil Unificado Customizado impulsado por Data Cloud</description>
+    <flexiPage>Unified_Profile_Custom</flexiPage>
+    <label>Unified Profile Custom</label>
+    <motif>Custom85: Handshake</motif>
+</CustomTab>

@@ -1,0 +1,91 @@
+<template>
+    <div class="timeline-card">
+        <div class="card-header">
+            <div class="card-title-group">
+                <lightning-icon icon-name="utility:activity" size="small" class="header-icon"></lightning-icon>
+                <h2 class="card-title">Historial de Actividad</h2>
+            </div>
+            <!-- Filter Pills -->
+            <div class="filter-bar">
+                <template for:each={filterButtonsWithClass} for:item="opt">
+                    <button
+                        key={opt.value}
+                        class={opt.cssClass}
+                        data-value={opt.value}
+                        onclick={handleFilterChange}>
+                        {opt.label}
+                    </button>
+                </template>
+            </div>
+        </div>
+
+        <!-- Loading Skeleton -->
+        <template if:true={isLoading}>
+            <div class="timeline-skeleton">
+                <div class="skel-item"></div>
+                <div class="skel-item"></div>
+                <div class="skel-item"></div>
+            </div>
+        </template>
+
+        <!-- Error -->
+        <template if:true={hasError}>
+            <div class="timeline-error">
+                <lightning-icon icon-name="utility:error" size="small" variant="error"></lightning-icon>
+                <span>{errorMessage}</span>
+                <button class="retry-btn" onclick={handleRefresh}>Reintentar</button>
+            </div>
+        </template>
+
+        <!-- Empty -->
+        <template if:true={isEmpty}>
+            <div class="timeline-empty">
+                <lightning-icon icon-name="utility:search" size="medium"></lightning-icon>
+                <p>No se encontraron eventos de actividad para este perfil.</p>
+            </div>
+        </template>
+
+        <!-- Events -->
+        <template if:false={isLoading}>
+            <template if:false={hasError}>
+        <div class="timeline-body">
+            <template for:each={eventsWithFormattedDate} for:item="event">
+                <div key={event.id} class="timeline-item">
+                    <!-- Icon Dot -->
+                    <div class="timeline-dot-col">
+                        <div class={event.iconBg}>
+                            <lightning-icon icon-name={event.icon} size="x-small" class="timeline-icon"></lightning-icon>
+                        </div>
+                        <div class="timeline-line"></div>
+                    </div>
+                    <!-- Event Content -->
+                    <div class="timeline-content">
+                        <div class="event-header">
+                            <span class="event-title">{event.title}</span>
+                            <span class={event.tagClass}>{event.tag}</span>
+                        </div>
+                        <p class="event-description">{event.description}</p>
+                        <div class="event-meta">
+                            <lightning-icon icon-name="utility:connected_apps" size="xx-small" class="meta-icon"></lightning-icon>
+                            <span class="event-channel">{event.channel}</span>
+                            <span class="meta-sep">·</span>
+                            <lightning-icon icon-name="utility:clock" size="xx-small" class="meta-icon"></lightning-icon>
+                            <span class="event-date">{event.formattedDate}</span>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+            </template>
+        </template>
+
+        <template if:true={hasMore}>
+            <div class="timeline-footer">
+                <button class="view-all-btn" onclick={handleToggleAll}>
+                    <lightning-icon icon-name="utility:chevrondown" size="xx-small"></lightning-icon>
+                    {toggleLabel}
+                </button>
+            </div>
+        </template>
+    </div>
+</template>

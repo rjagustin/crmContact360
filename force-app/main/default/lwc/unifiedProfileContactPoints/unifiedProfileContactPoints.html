@@ -1,0 +1,78 @@
+<template>
+    <div class="cp-card">
+        <div class="card-header">
+            <div class="header-left">
+                <lightning-icon icon-name="utility:identity" size="small" class="header-icon"></lightning-icon>
+                <h2 class="card-title">Puntos de Contacto Unificados</h2>
+            </div>
+            <div class="header-stats">
+                <span class="stat-chip">
+                    <lightning-icon icon-name="utility:database" size="xx-small"></lightning-icon>
+                    {totalPoints} puntos
+                </span>
+            </div>
+        </div>
+
+        <div class="cp-table-wrapper">
+            <table class="cp-table">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Valor</th>
+                        <th>Fuente</th>
+                        <th>Data Source</th>
+                        <th>Data Source Object</th>
+                        <th>Principal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={contactPoints} for:item="cp">
+                        <tr key={cp.id} class="cp-row">
+                            <td>
+                                <div class="cp-type-cell">
+                                    <div class={cp.iconBgClass}>
+                                        <lightning-icon icon-name={cp.icon} size="xx-small" class="cp-cell-icon"></lightning-icon>
+                                    </div>
+                                    <span class="cp-type-label">{cp.type}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="cp-value">{cp.value}</span>
+                            </td>
+                            <td>
+                                <span class="source-pill">{cp.source}</span>
+                            </td>
+                            <td>
+                                <template if:true={cp.dataSourceId}>
+                                    <span class="ds-pill ds-pill-blue" title={cp.dataSourceId}>{cp.dataSourceId}</span>
+                                </template>
+                                <template if:false={cp.dataSourceId}>
+                                    <span class="ds-empty">—</span>
+                                </template>
+                            </td>
+                            <td>
+                                <template if:true={cp.dataSourceObjectId}>
+                                    <span class="ds-pill ds-pill-purple" title={cp.dataSourceObjectId}>{cp.dataSourceObjectId}</span>
+                                </template>
+                                <template if:false={cp.dataSourceObjectId}>
+                                    <span class="ds-empty">—</span>
+                                </template>
+                            </td>
+                            <td>
+                                <template if:true={cp.isPrimary}>
+                                    <span class="primary-badge">
+                                        <lightning-icon icon-name="utility:check" size="xx-small"></lightning-icon>
+                                        Principal
+                                    </span>
+                                </template>
+                                <template if:false={cp.isPrimary}>
+                                    <span class="secondary-label">—</span>
+                                </template>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,171 @@
+:host {
+    display: block;
+}
+
+/* ── Page Root ─────────────────────────────────── */
+.page-root {
+    min-height: 100vh;
+    background: #f0f4f9;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Banner ────────────────────────────────────── */
+.page-banner {
+    background: linear-gradient(135deg, #032d60 0%, #0176d3 60%, #6e40aa 100%);
+    padding: 1.5rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(3, 45, 96, 0.35);
+}
+
+.banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.banner-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.banner-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.banner-logo-icon {
+    color: #ffffff;
+}
+
+.banner-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.02em;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.banner-subtitle {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin: 0.1rem 0 0;
+}
+
+.banner-right {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Data Cloud Chips */
+.dc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    backdrop-filter: blur(4px);
+}
+
+.dc-chip-purple {
+    background: rgba(110, 64, 170, 0.35);
+    border-color: rgba(110, 64, 170, 0.5);
+}
+
+.dc-chip-green {
+    background: rgba(46, 132, 74, 0.3);
+    border-color: rgba(46, 132, 74, 0.5);
+}
+
+/* ── Page Body ─────────────────────────────────── */
+.page-body {
+    flex: 1;
+    padding: 1.75rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ── Rows ──────────────────────────────────────── */
+.page-row {
+    width: 100%;
+}
+
+.page-row-2col {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.col-wide,
+.col-narrow {
+    min-width: 0;
+}
+
+/* ── Footer ────────────────────────────────────── */
+.page-footer {
+    padding: 0.85rem 2rem;
+    background: #e8edf5;
+    border-top: 1px solid #d8dde6;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: #706e6b;
+    justify-content: center;
+}
+
+.footer-dot {
+    font-weight: 700;
+    opacity: 0.5;
+}
+
+/* ── Responsive ────────────────────────────────── */
+@media (max-width: 1024px) {
+    .page-row-2col {
+        grid-template-columns: 1fr;
+    }
+    .page-body {
+        padding: 1.25rem 1rem;
+    }
+    .page-banner {
+        padding: 1rem 1.25rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .banner-right {
+        display: none;
+    }
+    .banner-title {
+        font-size: 1.1rem;
+    }
+}

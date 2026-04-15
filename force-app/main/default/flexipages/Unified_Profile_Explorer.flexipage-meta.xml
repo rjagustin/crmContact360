@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Página de Perfil Unificado 360° impulsada por Data Cloud — reemplaza el Profile Explorer estándar con componentes custom.</description>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>pageSubtitle</name>
+                    <value>Vista 360° impulsada por Salesforce Data Cloud</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>pageTitle</name>
+                    <value>Perfil Unificado del Cliente</value>
+                </componentInstanceProperties>
+                <componentName>unifiedProfilePage</componentName>
+                <identifier>c_unifiedProfilePage</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>region1</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>Unified Profile Explorer</masterLabel>
+    <template>
+        <name>flexipage:appHomeTemplateTwoColumnsStacked</name>
+    </template>
+    <type>AppPage</type>
+</FlexiPage>

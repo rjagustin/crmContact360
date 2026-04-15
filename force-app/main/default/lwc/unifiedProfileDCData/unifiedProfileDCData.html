@@ -1,0 +1,219 @@
+<template>
+    <div class="dc-card">
+
+        <!-- ── Header ── -->
+        <div class="dc-card-header">
+            <div class="dc-header-left">
+                <lightning-icon icon-name="standard:data_streams" size="small" class="dc-header-icon"></lightning-icon>
+                <div class="dc-header-text">
+                    <h2 class="dc-card-title">Unified Object Data</h2>
+                    <p class="dc-card-subtitle">Datos del Perfil Unificado de Data Cloud</p>
+                </div>
+            </div>
+            <div class="dc-header-right">
+                <template lwc:if={hasProfile}>
+                    <span class={sourceBadgeClass}>{sourceBadgeLabel}</span>
+                    <span class="id-chip" title={profile.profileId}>ID: {idLabel}</span>
+                </template>
+                <button class="refresh-btn" onclick={handleRefresh} title="Actualizar">
+                    <lightning-icon icon-name="utility:refresh" size="x-small"></lightning-icon>
+                </button>
+            </div>
+        </div>
+
+        <!-- ── Loading ── -->
+        <template lwc:if={isLoading}>
+            <div class="dc-loading">
+                <lightning-spinner alternative-text="Cargando..." size="medium" variant="brand"></lightning-spinner>
+                <p class="dc-loading-text">Consultando Data Cloud...</p>
+            </div>
+        </template>
+
+        <!-- ── Error banner (no bloquea contenido) ── -->
+        <template lwc:if={hasError}>
+            <div class="dc-error-banner">
+                <lightning-icon icon-name="utility:warning" size="x-small" variant="warning"></lightning-icon>
+                <span>{error}</span>
+            </div>
+        </template>
+
+        <!-- ── Sin ID ── -->
+        <template lwc:if={isLoading}>
+        </template>
+        <template lwc:elseif={hasProfile}>
+
+            <!-- ── Campos del Unified Individual ── -->
+            <template lwc:if={hasFields}>
+                <div class="dc-section">
+                    <h3 class="dc-section-title">
+                        <lightning-icon icon-name="standard:person_account" size="x-small"></lightning-icon>
+                        Campos del Individuo Unificado
+                    </h3>
+                    <div class="dc-fields-grid">
+                        <template for:each={profile.fields} for:item="field">
+                            <div key={field.key} class="dc-field-item">
+                                <span class="dc-field-label">{field.label}</span>
+                                <!-- Email -->
+                                <template lwc:if={field.isEmail}>
+                                    <a href={field.emailHref} class="dc-field-value dc-field-link">
+                                        <lightning-icon icon-name="utility:email" size="xx-small"></lightning-icon>
+                                        {field.value}
+                                    </a>
+                                </template>
+                                <!-- Phone -->
+                                <template lwc:elseif={field.isPhone}>
+                                    <span class="dc-field-value dc-field-phone">
+                                        <lightning-icon icon-name="utility:call" size="xx-small"></lightning-icon>
+                                        {field.value}
+                                    </span>
+                                </template>
+                                <!-- Currency -->
+                                <template lwc:elseif={field.isCurrency}>
+                                    <span class="dc-field-value dc-field-currency">{field.value}</span>
+                                </template>
+                                <!-- Boolean -->
+                                <template lwc:elseif={field.isBoolean}>
+                                    <span class="dc-field-value">
+                                        <template lwc:if={field.boolValue}>
+                                            <lightning-icon icon-name="utility:check" size="xx-small" variant="success"></lightning-icon>
+                                            <span class="dc-bool-true">Sí</span>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-icon icon-name="utility:close" size="xx-small" variant="error"></lightning-icon>
+                                            <span class="dc-bool-false">No</span>
+                                        </template>
+                                    </span>
+                                </template>
+                                <!-- Datetime/Date -->
+                                <template lwc:elseif={field.isDatetime}>
+                                    <span class="dc-field-value dc-field-date">
+                                        <lightning-icon icon-name="utility:clock" size="xx-small"></lightning-icon>
+                                        {field.value}
+                                    </span>
+                                </template>
+                                <!-- ID -->
+                                <template lwc:elseif={field.isId}>
+                                    <span class="dc-field-value dc-field-id" title={field.value}>{field.value}</span>
+                                </template>
+                                <!-- Text (default) -->
+                                <template lwc:else>
+                                    <span class="dc-field-value">{field.value}</span>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <!-- ── Objetos Relacionados ── -->
+            <template lwc:if={hasRelated}>
+                <div class="dc-related-section">
+                    <h3 class="dc-section-title dc-section-title-related">
+                        <lightning-icon icon-name="utility:connected_apps" size="x-small"></lightning-icon>
+                        Objetos Unificados Relacionados
+                        <span class="dc-count-chip">{profile.relatedObjects.length}</span>
+                    </h3>
+
+                    <template for:each={profile.relatedObjects} for:item="rel">
+                        <div key={rel.key} class="dc-related-card">
+                            <!-- Related Header (clickable) -->
+                            <div class="dc-related-header" data-idx={rel.key} onclick={handleToggleSection}>
+                                <div class="dc-related-header-left">
+                                    <lightning-icon icon-name={rel.iconName} size="x-small" class="dc-related-icon"></lightning-icon>
+                                    <span class="dc-related-label">{rel.objectLabel}</span>
+                                    <span class="dc-related-api-name">{rel.objectName}</span>
+                                </div>
+                                <div class="dc-related-header-right">
+                                    <span class="dc-rec-count">{rel.records.length} registro(s)</span>
+                                    <lightning-icon icon-name="utility:chevrondown" size="x-small" class="dc-chevron"></lightning-icon>
+                                </div>
+                            </div>
+
+                            <!-- Records Table -->
+                            <template lwc:if={rel.isOpen}>
+                                <div class="dc-related-body">
+                                    <template for:each={rel.records} for:item="rec">
+                                        <div key={rec.key} class="dc-record-row">
+                                            <template for:each={rec.fields} for:item="f">
+                                                <div key={f.key} class="dc-rec-field">
+                                                    <span class="dc-rec-label">{f.label}</span>
+                                                    <!-- Email -->
+                                                    <template lwc:if={f.isEmail}>
+                                                        <span class="dc-rec-value dc-field-link">{f.value}</span>
+                                                    </template>
+                                                    <!-- Phone -->
+                                                    <template lwc:elseif={f.isPhone}>
+                                                        <span class="dc-rec-value dc-field-phone">{f.value}</span>
+                                                    </template>
+                                                    <!-- Currency -->
+                                                    <template lwc:elseif={f.isCurrency}>
+                                                        <span class="dc-rec-value dc-field-currency">{f.value}</span>
+                                                    </template>
+                                                    <!-- Boolean -->
+                                                    <template lwc:elseif={f.isBoolean}>
+                                                        <span class="dc-rec-value">
+                                                            <template lwc:if={f.boolValue}>
+                                                                <lightning-icon icon-name="utility:check" size="xx-small" variant="success"></lightning-icon>
+                                                            </template>
+                                                            <template lwc:else>
+                                                                <lightning-icon icon-name="utility:close" size="xx-small" variant="error"></lightning-icon>
+                                                            </template>
+                                                        </span>
+                                                    </template>
+                                                    <!-- Date/Datetime -->
+                                                    <template lwc:elseif={f.isDatetime}>
+                                                        <span class="dc-rec-value dc-field-date">{f.value}</span>
+                                                    </template>
+                                                    <!-- ID -->
+                                                    <template lwc:elseif={f.isId}>
+                                                        <span class="dc-rec-value dc-field-id" title={f.value}>{f.value}</span>
+                                                    </template>
+                                                    <!-- Text -->
+                                                    <template lwc:else>
+                                                        <span class="dc-rec-value">{f.value}</span>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Sin datos -->
+            <template lwc:if={hasFields}>
+            </template>
+            <template lwc:elseif={hasRelated}>
+            </template>
+            <template lwc:else>
+                <template lwc:if={hasError}>
+                </template>
+                <template lwc:else>
+                    <div class="dc-empty">
+                        <lightning-icon icon-name="utility:search" size="large" class="dc-empty-icon"></lightning-icon>
+                        <p>No se encontraron datos para este perfil.</p>
+                        <p class="dc-empty-sub">Profile ID: {profile.profileId}</p>
+                    </div>
+                </template>
+            </template>
+
+        </template>
+
+        <!-- Sin profileId -->
+        <template lwc:else>
+            <template lwc:if={isLoading}>
+            </template>
+            <template lwc:else>
+                <div class="dc-empty">
+                    <lightning-icon icon-name="utility:data_mapping" size="large" class="dc-empty-icon"></lightning-icon>
+                    <p>Esperando el ID del perfil unificado...</p>
+                    <p class="dc-empty-sub">Selecciona un perfil en Data Cloud para ver sus datos.</p>
+                </div>
+            </template>
+        </template>
+
+    </div>
+</template>

@@ -1,0 +1,80 @@
+<template>
+    <div class="insights-wrapper">
+
+        <!-- Error -->
+        <template if:true={hasError}>
+            <div class="insights-error">
+                <lightning-icon icon-name="utility:error" size="small" variant="error"></lightning-icon>
+                <span>{errorMessage}</span>
+                <button class="retry-btn" onclick={handleRefresh}>Reintentar</button>
+            </div>
+        </template>
+
+        <!-- ── KPI Cards ── -->
+        <div class="kpi-grid">
+            <template for:each={kpis} for:item="kpi">
+                <div key={kpi.id} class={kpi.cardClass}>
+                    <div class="kpi-top">
+                        <div class="kpi-icon-wrap">
+                            <lightning-icon icon-name={kpi.icon} size="small" class="kpi-icon"></lightning-icon>
+                        </div>
+                        <div class="kpi-text">
+                            <span class="kpi-label">{kpi.label}</span>
+                            <span class="kpi-sublabel">{kpi.sublabel}</span>
+                        </div>
+                    </div>
+                    <div class="kpi-bottom">
+                        <span class="kpi-value">{kpi.value}</span>
+                        <template if:true={kpi.unit}>
+                            <span class="kpi-unit">{kpi.unit}</span>
+                        </template>
+                        <span class="trend trend-up">{kpi.trend}</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- ── Next Best Actions ── -->
+        <div class="nba-card">
+            <div class="nba-header">
+                <lightning-icon icon-name="utility:einstein" size="small" class="nba-icon"></lightning-icon>
+                <h2 class="nba-title">Próximas Mejores Acciones</h2>
+                <span class="nba-badge">Einstein AI</span>
+            </div>
+            <div class="nba-list">
+                <template if:true={hasNba}>
+                    <template for:each={nextBestActions} for:item="nba">
+                        <div key={nba.id} class="nba-item">
+                            <div class="nba-rank">
+                                <div class="rank-circle">
+                                    <lightning-icon icon-name={nba.icon} size="x-small"></lightning-icon>
+                                </div>
+                            </div>
+                            <div class="nba-info">
+                                <div class="nba-action-row">
+                                    <span class="nba-action">{nba.action}</span>
+                                    <div class="nba-score-pill">
+                                        <span class="score-num">{nba.score}</span>
+                                        <span class="score-label">Score</span>
+                                    </div>
+                                </div>
+                                <p class="nba-reason">{nba.reason}</p>
+                                <div class="nba-channel">
+                                    <lightning-icon icon-name={nba.channelIcon} size="xx-small" class="channel-icon"></lightning-icon>
+                                    <span>{nba.channel}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+                <template if:false={hasNba}>
+                    <div class="nba-empty">
+                        <lightning-icon icon-name="utility:einstein" size="small"></lightning-icon>
+                        <p>No hay acciones disponibles para este perfil en este momento.</p>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+    </div>
+</template>

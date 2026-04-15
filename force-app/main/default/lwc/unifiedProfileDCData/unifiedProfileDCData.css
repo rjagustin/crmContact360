@@ -1,0 +1,370 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   unifiedProfileDCData.css
+   ─────────────────────────────────────────────────────────────────────────────*/
+
+/* Card container */
+.dc-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    overflow: hidden;
+    font-family: 'Salesforce Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ── Header ── */
+.dc-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px 16px;
+    background: linear-gradient(135deg, #0176d3 0%, #032d60 100%);
+    color: #fff;
+}
+
+.dc-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dc-header-icon {
+    --slds-c-icon-color-foreground: #ffffff;
+}
+
+.dc-card-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+}
+
+.dc-card-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.75);
+}
+
+.dc-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.source-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.source-badge-dc {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+.source-badge-crm {
+    background: rgba(255,200,0,0.25);
+    color: #ffd966;
+    border: 1px solid rgba(255,200,0,0.4);
+}
+
+.id-chip {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.12);
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-family: 'Courier New', monospace;
+    cursor: default;
+}
+
+.refresh-btn {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    padding: 6px 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background 0.2s;
+    --slds-c-icon-color-foreground: #ffffff;
+}
+
+.refresh-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* ── Loading ── */
+.dc-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    gap: 16px;
+}
+
+.dc-loading-text {
+    color: #706e6b;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* ── Error banner ── */
+.dc-error-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: #fff3e0;
+    border-left: 4px solid #f57c00;
+    font-size: 0.82rem;
+    color: #e65100;
+}
+
+/* ── Section ── */
+.dc-section {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f3f3f3;
+}
+
+.dc-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #3e3e3c;
+}
+
+/* ── Fields Grid ── */
+.dc-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.dc-field-item {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 10px 14px;
+    border: 1px solid #e9ecef;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: box-shadow 0.2s;
+}
+
+.dc-field-item:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.dc-field-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #706e6b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+}
+
+.dc-field-value {
+    font-size: 0.88rem;
+    color: #1b1f23;
+    font-weight: 500;
+    word-break: break-word;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dc-field-link {
+    color: #0176d3;
+    text-decoration: none;
+}
+
+.dc-field-link:hover { text-decoration: underline; }
+
+.dc-field-phone { color: #2e844a; }
+
+.dc-field-currency {
+    color: #2e844a;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.dc-field-date {
+    color: #706e6b;
+    font-size: 0.8rem;
+    gap: 4px;
+}
+
+.dc-field-id {
+    font-family: 'Courier New', monospace;
+    font-size: 0.75rem;
+    color: #9e9e9e;
+    word-break: break-all;
+    cursor: default;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+}
+
+.dc-bool-true  { color: #2e844a; font-weight: 600; }
+.dc-bool-false { color: #c23934; font-weight: 600; }
+
+/* ── Related Section ── */
+.dc-related-section {
+    padding: 20px 24px;
+}
+
+.dc-section-title-related {
+    margin-bottom: 16px;
+}
+
+.dc-count-chip {
+    background: #0176d3;
+    color: #fff;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.dc-related-card {
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.dc-related-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #f8f9fa;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+}
+
+.dc-related-header:hover {
+    background: #eef0f2;
+}
+
+.dc-related-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dc-related-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1b1f23;
+}
+
+.dc-related-api-name {
+    font-size: 0.7rem;
+    color: #9e9e9e;
+    font-family: 'Courier New', monospace;
+    background: #e9ecef;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.dc-related-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dc-rec-count {
+    font-size: 0.75rem;
+    color: #706e6b;
+}
+
+/* ── Related Body / Records ── */
+.dc-related-body {
+    padding: 8px 16px 12px;
+}
+
+.dc-record-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f3f3f3;
+}
+
+.dc-record-row:last-child {
+    border-bottom: none;
+}
+
+.dc-rec-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 120px;
+    gap: 3px;
+}
+
+.dc-rec-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #9e9e9e;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.dc-rec-value {
+    font-size: 0.82rem;
+    color: #1b1f23;
+    font-weight: 500;
+    word-break: break-word;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ── Empty state ── */
+.dc-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    color: #9e9e9e;
+    text-align: center;
+    gap: 8px;
+}
+
+.dc-empty-icon {
+    --slds-c-icon-color-foreground: #c9c9c9;
+    margin-bottom: 8px;
+}
+
+.dc-empty p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #706e6b;
+}
+
+.dc-empty-sub {
+    font-size: 0.78rem !important;
+    color: #9e9e9e !important;
+    font-family: 'Courier New', monospace;
+}

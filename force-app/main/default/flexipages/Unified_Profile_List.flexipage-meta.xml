@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lista de Perfiles Unificados de Data Cloud</description>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentName>unifiedProfileList</componentName>
+                <identifier>c_unifiedProfileList</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>region1</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>Unified Profile List</masterLabel>
+    <template>
+        <name>flexipage:appHomeTemplateTwoColumnsStacked</name>
+    </template>
+    <type>AppPage</type>
+</FlexiPage>

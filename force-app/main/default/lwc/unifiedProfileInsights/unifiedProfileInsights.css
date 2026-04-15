@@ -1,0 +1,294 @@
+:host {
+    display: block;
+}
+
+.insights-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+}
+
+/* ── KPI Grid ──────────────────────────────────── */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.kpi-card {
+    border-radius: 14px;
+    padding: 1.1rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.kpi-card::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    opacity: 0.12;
+    background: currentColor;
+}
+
+.kpi-card-ltv {
+    background: linear-gradient(135deg, #f0f8ff 0%, #d0e9ff 100%);
+    border: 1.5px solid #b8daff;
+}
+
+.kpi-card-orders {
+    background: linear-gradient(135deg, #f0fff4 0%, #c9f5d6 100%);
+    border: 1.5px solid #a0e6b5;
+}
+
+.kpi-card-email {
+    background: linear-gradient(135deg, #fef9e7 0%, #fff3b0 100%);
+    border: 1.5px solid #f4d03f;
+}
+
+.kpi-card-churn {
+    background: linear-gradient(135deg, #fdf2fb 0%, #ead5f5 100%);
+    border: 1.5px solid #c39bd3;
+}
+
+.kpi-top {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+}
+
+.kpi-icon-wrap {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.kpi-icon {
+    color: #0176d3;
+}
+
+.kpi-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.kpi-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #032d60;
+    line-height: 1.3;
+}
+
+.kpi-sublabel {
+    font-size: 0.7rem;
+    color: #706e6b;
+    margin-top: 0.1rem;
+}
+
+.kpi-bottom {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.kpi-value {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #032d60;
+    line-height: 1;
+}
+
+.kpi-unit {
+    font-size: 0.8rem;
+    color: #706e6b;
+    font-weight: 500;
+}
+
+/* ── Trend ─────────────────────────────────────── */
+.trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.trend-up {
+    background: #c9f5d6;
+    color: #1a4f2b;
+}
+
+.trend-down {
+    background: #fde0e0;
+    color: #6b0000;
+}
+
+/* ── NBA Card ──────────────────────────────────── */
+.nba-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.nba-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.1rem 1.5rem;
+    background: linear-gradient(90deg, #032d60 0%, #0176d3 100%);
+    position: relative;
+}
+
+.nba-icon {
+    color: #7ec8ff;
+}
+
+.nba-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    flex: 1;
+}
+
+.nba-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+}
+
+.nba-list {
+    padding: 0.75rem 1.5rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.nba-item {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    padding: 0.85rem;
+    border-radius: 10px;
+    background: #f8f9fb;
+    border: 1px solid #e8edf3;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.nba-item:hover {
+    box-shadow: 0 4px 14px rgba(1, 118, 211, 0.12);
+    transform: translateY(-1px);
+}
+
+.rank-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0176d3, #032d60);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.nba-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.nba-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.2rem;
+}
+
+.nba-action {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #032d60;
+}
+
+.nba-score-pill {
+    display: flex;
+    align-items: baseline;
+    gap: 0.2rem;
+    background: linear-gradient(135deg, #0176d3, #032d60);
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.score-num {
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 800;
+}
+
+.score-label {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.65rem;
+    font-weight: 500;
+}
+
+.nba-reason {
+    font-size: 0.78rem;
+    color: #706e6b;
+    margin: 0 0 0.35rem;
+    line-height: 1.4;
+}
+
+.nba-channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #0176d3;
+    background: #f0f8ff;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+}
+
+.channel-icon {
+    color: #0176d3;
+}
+
+/* ── Responsive ────────────────────────────────── */
+@media (max-width: 1100px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}

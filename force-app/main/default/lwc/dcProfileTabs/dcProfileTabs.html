@@ -1,0 +1,276 @@
+<template>
+<div class="tabs-root">
+
+    <!-- ══ TAB BAR ══ -->
+    <div class="tab-bar">
+        <template for:each={tabs} for:item="t">
+            <button key={t.id} class={t.tabClass} data-tab={t.id} onclick={handleTabClick}>
+                <lightning-icon icon-name={t.icon} size="xx-small" class="tab-icon"></lightning-icon>
+                {t.label}
+            </button>
+        </template>
+    </div>
+
+    <!-- ══ SIN PERFIL ══ -->
+    <template lwc:if={hasId}>
+
+        <!-- ════════════════════════════════════════════════════════════
+             TAB: CUSTOMER ACTIVITY
+        ════════════════════════════════════════════════════════════ -->
+        <template lwc:if={isActivity}>
+            <div class="tab-content">
+
+                <!-- ── Sección 1: Best Time to Contact ── -->
+                <section class="section">
+                    <div class="section-header">
+                        <lightning-icon icon-name="utility:event" size="x-small" class="section-icon"></lightning-icon>
+                        <h3 class="section-title">Best Time to Contact</h3>
+                        <span class="section-badge">
+                            Mejor: {bestDay} · {bestHour}
+                        </span>
+                    </div>
+
+                    <!-- Días arriba en fila + horas abajo en columna -->
+                    <div class="heatmap-col">
+
+                        <!-- Días de la semana en fila -->
+                        <div class="heatmap-block heatmap-block--days">
+                            <p class="heatmap-label">Días</p>
+                            <div class="heatmap-days">
+                                <template for:each={dayHeatmap} for:item="d">
+                                    <div key={d.key} class={d.cellClass} title={d.title}>
+                                        <span class="cell-label">{d.label}</span>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="legend">
+                                <span class="legend-low">Bajo</span>
+                                <div class="legend-gradient"></div>
+                                <span class="legend-high">Alto</span>
+                            </div>
+                        </div>
+
+                        <!-- Franja horaria en columna -->
+                        <div class="heatmap-block heatmap-block--hours">
+                            <p class="heatmap-label">Franja horaria</p>
+                            <div class="heatmap-hours">
+                                <template for:each={hourHeatmap} for:item="h">
+                                    <div key={h.key} class={h.cellClass} title={h.title}>
+                                        <span class="cell-label-hour">{h.label}</span>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="legend">
+                                <span class="legend-low">Bajo</span>
+                                <div class="legend-gradient"></div>
+                                <span class="legend-high">Alto</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Acciones rápidas -->
+                    <div class="heatmap-actions">
+                        <button class="action-btn">
+                            <lightning-icon icon-name="utility:email" size="xx-small" class="action-btn-icon"></lightning-icon>
+                            Draft message
+                        </button>
+                        <button class="action-btn">
+                            <lightning-icon icon-name="utility:reminder" size="xx-small" class="action-btn-icon"></lightning-icon>
+                            Set Reminder
+                        </button>
+                        <button class="action-btn">
+                            <lightning-icon icon-name="utility:share" size="xx-small" class="action-btn-icon"></lightning-icon>
+                            Send to Slack
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ── Sección 2: Engagement History ── -->
+                <section class="section">
+                    <div class="section-header">
+                        <lightning-icon icon-name="standard:record" size="x-small" class="section-icon"></lightning-icon>
+                        <h3 class="section-title">Engagement History</h3>
+                        <span class="section-count">{engagementHistory.length} eventos</span>
+                    </div>
+
+                    <template lwc:if={hasEngagement}>
+                        <ul class="eng-list">
+                            <template for:each={engagementHistory} for:item="e">
+                                <li key={e.id} class="eng-row">
+                                    <div class={e.iconClass}>
+                                        <lightning-icon icon-name={e.icon} size="xx-small"></lightning-icon>
+                                    </div>
+                                    <div class="eng-body">
+                                        <div class="eng-top">
+                                            <span class="eng-action">{e.action}</span>
+                                            <span class="eng-channel">{e.channel}</span>
+                                        </div>
+                                        <p class="eng-subject">{e.subject}</p>
+                                    </div>
+                                    <span class="eng-date">{e.date}</span>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <div class="empty-section">Sin historial disponible.</div>
+                    </template>
+                </section>
+
+            </div>
+        </template>
+
+        <!-- ════════════════════════════════════════════════════════════
+             TAB: CUSTOMER INSIGHTS
+        ════════════════════════════════════════════════════════════ -->
+        <template lwc:if={isInsights}>
+            <div class="tab-content">
+
+                <!-- KPIs -->
+                <section class="section">
+                    <div class="section-header">
+                        <lightning-icon icon-name="utility:metrics" size="x-small" class="section-icon"></lightning-icon>
+                        <h3 class="section-title">Métricas Clave</h3>
+                    </div>
+                    <div class="kpi-grid">
+                        <template for:each={kpis} for:item="k">
+                            <div key={k.id} class="kpi-card">
+                                <div class="kpi-icon-wrap">
+                                    <lightning-icon icon-name={k.icon} size="small"></lightning-icon>
+                                </div>
+                                <div class="kpi-body">
+                                    <p class="kpi-label">{k.label}</p>
+                                    <p class="kpi-value">{k.value}</p>
+                                </div>
+                                <span class="kpi-trend">{k.trend}</span>
+                            </div>
+                        </template>
+                    </div>
+                </section>
+
+                <!-- Contact Points -->
+                <section class="section">
+                    <div class="section-header">
+                        <lightning-icon icon-name="standard:contact" size="x-small" class="section-icon"></lightning-icon>
+                        <h3 class="section-title">Puntos de Contacto</h3>
+                        <span class="section-count">{contactPoints.length}</span>
+                    </div>
+                    <template lwc:if={hasCP}>
+                        <ul class="cp-list">
+                            <template for:each={contactPoints} for:item="cp">
+                                <li key={cp.key} class="cp-row">
+                                    <lightning-icon icon-name={cp.typeIcon} size="x-small" class="cp-type-icon"></lightning-icon>
+                                    <div class="cp-body">
+                                        <span class="cp-value">{cp.value}</span>
+                                        <span class="cp-source">{cp.source}</span>
+                                    </div>
+                                    <template lwc:if={cp.isPrimary}>
+                                        <span class="cp-badge cp-badge--primary">Principal</span>
+                                    </template>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                    <template lwc:else>
+                        <div class="empty-section">Sin puntos de contacto.</div>
+                    </template>
+                </section>
+
+            </div>
+        </template>
+
+        <!-- ════════════════════════════════════════════════════════════
+             TAB: DETAIL
+        ════════════════════════════════════════════════════════════ -->
+        <template lwc:if={isDetail}>
+            <div class="tab-content">
+
+                <!-- Loading -->
+                <template lwc:if={detailLoading}>
+                    <div class="detail-loading">
+                        <lightning-spinner alternative-text="Cargando…" size="small" variant="brand"></lightning-spinner>
+                    </div>
+                </template>
+
+                <!-- Error -->
+                <template lwc:if={detailError}>
+                    <div class="detail-error">
+                        <lightning-icon icon-name="utility:error" size="small" variant="error"></lightning-icon>
+                        <span>{detailError}</span>
+                    </div>
+                </template>
+
+                <!-- Campos del perfil -->
+                <template lwc:if={hasFields}>
+                    <section class="section">
+                        <div class="section-header">
+                            <lightning-icon icon-name="standard:individual" size="x-small" class="section-icon"></lightning-icon>
+                            <h3 class="section-title">Datos del Individuo Unificado</h3>
+                        </div>
+                        <dl class="detail-grid">
+                            <template for:each={profileFields} for:item="f">
+                                <div key={f.key} class="detail-field">
+                                    <dt class="detail-label">{f.label}</dt>
+                                    <dd class="detail-value">{f.value}</dd>
+                                </div>
+                            </template>
+                        </dl>
+                    </section>
+                </template>
+
+                <!-- Related objects (órdenes, engagement, etc.) -->
+                <template lwc:if={hasRelated}>
+                    <template for:each={relatedObjects} for:item="rel">
+                        <section key={rel.key} class="section">
+                            <div class="section-header">
+                                <lightning-icon icon-name="utility:related_list" size="x-small" class="section-icon"></lightning-icon>
+                                <h3 class="section-title">{rel.objectLabel}</h3>
+                                <span class="section-count">{rel.records.length}</span>
+                            </div>
+                            <div class="related-table-wrap">
+                                <template for:each={rel.records} for:item="rec">
+                                    <div key={rec.key} class="related-record">
+                                        <template for:each={rec.fields} for:item="f">
+                                            <span key={f.key} class="related-field">
+                                                <span class="related-field-label">{f.label}</span>
+                                                <span class="related-field-value">{f.value}</span>
+                                            </span>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </section>
+                    </template>
+                </template>
+
+                <!-- Estado vacío -->
+                <template lwc:if={hasFields}>
+                </template>
+                <template lwc:else>
+                    <template lwc:if={detailLoading}>
+                    </template>
+                    <template lwc:else>
+                        <template lwc:if={detailError}>
+                        </template>
+                        <template lwc:else>
+                            <div class="empty-section">No hay datos de detalle disponibles.</div>
+                        </template>
+                    </template>
+                </template>
+
+            </div>
+        </template>
+
+    </template>
+
+    <!-- ══ SIN PERFIL SELECCIONADO ══ -->
+    <template lwc:else>
+        <div class="no-profile">
+            <lightning-icon icon-name="utility:info" size="small"></lightning-icon>
+            <p>Seleccioná un perfil para ver su actividad.</p>
+        </div>
+    </template>
+
+</div>
+</template>

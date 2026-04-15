@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Página de Perfil Unificado Customizado impulsada por Data Cloud</description>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>pageTitle</name>
+                    <value>Perfil Unificado Customizado</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>pageSubtitle</name>
+                    <value>Vista personalizada impulsada por Salesforce Data Cloud</value>
+                </componentInstanceProperties>
+                <componentName>unifiedProfilePage</componentName>
+                <identifier>c_unifiedProfilePage</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>region1</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>Unified Profile Custom</masterLabel>
+    <template>
+        <name>flexipage:appHomeTemplateTwoColumnsStacked</name>
+    </template>
+    <type>AppPage</type>
+</FlexiPage>
